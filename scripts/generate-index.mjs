@@ -1,4 +1,4 @@
-// Génère index.html à partir des meta.json présents dans outils/*/
+// Génère index.html à partir des meta.json présents dans chaque dossier à la racine (*/meta.json)
 // Aucune dépendance externe — Node natif (fs/path) suffit.
 import fs from "fs";
 import path from "path";
@@ -6,16 +6,14 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, "..");
-const outilsDir = path.join(root, "outils");
-
-if (!fs.existsSync(outilsDir)) {
-  console.error("Dossier outils/ introuvable.");
-  process.exit(1);
-}
+const outilsDir = root;
+const IGNORES = new Set(["scripts", "node_modules"]);
 
 const folders = fs
   .readdirSync(outilsDir)
-  .filter((f) => fs.statSync(path.join(outilsDir, f)).isDirectory());
+  .filter((f) => !f.startsWith(".") && !IGNORES.has(f))
+  .filter((f) => fs.statSync(path.join(outilsDir, f)).isDirectory())
+  .filter((f) => fs.existsSync(path.join(outilsDir, f, "meta.json")));
 
 const tools = [];
 
@@ -58,7 +56,7 @@ const cardsHtml = tools
     const tagsHtml = (t.tags || [])
       .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
       .join("");
-    return `      <a class="card" href="outils/${t.slug}/">
+    return `      <a class="card" href="${encodeURI(t.slug)}/">
         <div class="card-icon">${t.emoji || "🔧"}</div>
         <h3>${escapeHtml(t.title)}</h3>
         <p>${escapeHtml(t.description || "")}</p>
