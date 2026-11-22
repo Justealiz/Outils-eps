@@ -51,17 +51,23 @@ function escapeHtml(str = "") {
     .replace(/"/g, "&quot;");
 }
 
+const QR_ICON = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>`;
+
 const cardsHtml = tools
   .map((t) => {
     const tagsHtml = (t.tags || [])
       .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
       .join("");
-    return `      <a class="card" href="${encodeURI(t.slug)}/">
-        <div class="card-icon">${t.emoji || "🔧"}</div>
-        <h3>${escapeHtml(t.title)}</h3>
-        <p>${escapeHtml(t.description || "")}</p>
-        ${tagsHtml ? `<div class="tags">${tagsHtml}</div>` : ""}
-      </a>`;
+    const href = `${encodeURI(t.slug)}/`;
+    return `      <div class="card-wrap">
+        <a class="card" href="${href}">
+          <div class="card-icon">${t.emoji || "🔧"}</div>
+          <h3>${escapeHtml(t.title)}</h3>
+          <p>${escapeHtml(t.description || "")}</p>
+          ${tagsHtml ? `<div class="tags">${tagsHtml}</div>` : ""}
+        </a>
+        <button type="button" class="qr-btn" data-href="${href}" data-title="${escapeHtml(t.title)}" data-emoji="${escapeHtml(t.emoji || "🔧")}" aria-label="QR code de ${escapeHtml(t.title)}">${QR_ICON}</button>
+      </div>`;
   })
   .join("\n");
 

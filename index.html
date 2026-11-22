@@ -66,6 +66,42 @@
     border-radius: 999px;
     border: 1px solid #334155;
   }
+  .card-wrap { position: relative; display: flex; }
+  .card-wrap .card { flex: 1; }
+  .card-wrap .card-icon { padding-right: 56px; }
+  .qr-btn {
+    position: absolute; top: 14px; right: 14px;
+    width: 44px; height: 44px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: #0f172a; color: var(--accent);
+    border: 1px solid #334155; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .qr-btn:hover, .qr-btn:focus-visible { background: var(--accent); color: #0f172a; outline: none; }
+  .qr-overlay {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(2, 6, 23, 0.88);
+    display: flex; align-items: center; justify-content: center;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  }
+  .qr-overlay[hidden] { display: none; }
+  .qr-box {
+    background: #fff; color: #0f172a; border-radius: 20px;
+    padding: 20px; width: min(92vw, 78vh, 640px);
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    text-align: center;
+  }
+  .qr-box h2 { margin: 0; font-size: 1.25rem; }
+  .qr-code { width: 100%; aspect-ratio: 1; }
+  .qr-code svg { width: 100%; height: 100%; display: block; }
+  .qr-url { font-size: 0.8rem; color: #475569; word-break: break-all; margin: 0; }
+  .qr-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .qr-actions button {
+    font: inherit; font-size: 0.95rem; padding: 10px 18px; border-radius: 12px;
+    border: 1px solid #cbd5e1; background: #f1f5f9; color: #0f172a; cursor: pointer;
+  }
+  .qr-actions .qr-close { background: #0f172a; color: #fff; border-color: #0f172a; }
+  body.qr-open { overflow: hidden; }
   footer {
     max-width: 960px;
     margin: 40px auto 0;
@@ -83,34 +119,114 @@
   </header>
 
   <div class="grid">
-      <a class="card" href="Zone%20Badminton/">
-        <div class="card-icon">🏸</div>
-        <h3>Suivi des zones – Badminton</h3>
-        <p>Heatmap des zones de frappe pendant les séances, statistiques par élève.</p>
-        <div class="tags"><span class="tag">badminton</span><span class="tag">observation</span></div>
-      </a>
-      <a class="card" href="Tounoi%20ATP/">
-        <div class="card-icon">🎾</div>
-        <h3>Tournoi ATP Club</h3>
-        <p>Classement par points, défis selon le rang, saisie de match en direct.</p>
-        <div class="tags"><span class="tag">tournoi</span><span class="tag">classement</span></div>
-      </a>
-      <a class="card" href="Acrosport/">
-        <div class="card-icon">🤸</div>
-        <h3>Acrosport – Validation des pyramides</h3>
-        <p>Les élèves choisissent leurs pyramides et envoient un QR au prof ; le prof valide et renvoie le verdict par QR. 100% hors-ligne.</p>
-        <div class="tags"><span class="tag">EPS</span><span class="tag">Acrosport</span><span class="tag">Gymnastique</span><span class="tag">QR code</span><span class="tag">Hors-ligne</span></div>
-      </a>
-      <a class="card" href="Tounoi%20Ronde%20suisse/">
-        <div class="card-icon">🏆</div>
-        <h3>Tournoi Suisse</h3>
-        <p>Gestionnaire de tournoi en ronde suisse (1v1 ou équipes) avec import CSV/Excel, appariement automatique, classement Buchholz en direct et export Excel.</p>
-        <div class="tags"><span class="tag">sport</span><span class="tag">tournoi</span><span class="tag">EPS</span><span class="tag">classement</span><span class="tag">excel</span></div>
-      </a>
+      <div class="card-wrap">
+        <a class="card" href="Zone%20Badminton/">
+          <div class="card-icon">🏸</div>
+          <h3>Suivi des zones – Badminton</h3>
+          <p>Heatmap des zones de frappe pendant les séances, statistiques par élève.</p>
+          <div class="tags"><span class="tag">badminton</span><span class="tag">observation</span></div>
+        </a>
+        <button type="button" class="qr-btn" data-href="Zone%20Badminton/" data-title="Suivi des zones – Badminton" data-emoji="🏸" aria-label="QR code de Suivi des zones – Badminton"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></button>
+      </div>
+      <div class="card-wrap">
+        <a class="card" href="Tounoi%20ATP/">
+          <div class="card-icon">🎾</div>
+          <h3>Tournoi ATP Club</h3>
+          <p>Classement par points, défis selon le rang, saisie de match en direct.</p>
+          <div class="tags"><span class="tag">tournoi</span><span class="tag">classement</span></div>
+        </a>
+        <button type="button" class="qr-btn" data-href="Tounoi%20ATP/" data-title="Tournoi ATP Club" data-emoji="🎾" aria-label="QR code de Tournoi ATP Club"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></button>
+      </div>
+      <div class="card-wrap">
+        <a class="card" href="Acrosport/">
+          <div class="card-icon">🤸</div>
+          <h3>Acrosport – Validation des pyramides</h3>
+          <p>Les élèves choisissent leurs pyramides et envoient un QR au prof ; le prof valide et renvoie le verdict par QR. 100% hors-ligne.</p>
+          <div class="tags"><span class="tag">EPS</span><span class="tag">Acrosport</span><span class="tag">Gymnastique</span><span class="tag">QR code</span><span class="tag">Hors-ligne</span></div>
+        </a>
+        <button type="button" class="qr-btn" data-href="Acrosport/" data-title="Acrosport – Validation des pyramides" data-emoji="🤸" aria-label="QR code de Acrosport – Validation des pyramides"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></button>
+      </div>
+      <div class="card-wrap">
+        <a class="card" href="Tounoi%20Ronde%20suisse/">
+          <div class="card-icon">🏆</div>
+          <h3>Tournoi Suisse</h3>
+          <p>Gestionnaire de tournoi en ronde suisse (1v1 ou équipes) avec import CSV/Excel, appariement automatique, classement Buchholz en direct et export Excel.</p>
+          <div class="tags"><span class="tag">sport</span><span class="tag">tournoi</span><span class="tag">EPS</span><span class="tag">classement</span><span class="tag">excel</span></div>
+        </a>
+        <button type="button" class="qr-btn" data-href="Tounoi%20Ronde%20suisse/" data-title="Tournoi Suisse" data-emoji="🏆" aria-label="QR code de Tournoi Suisse"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></button>
+      </div>
   </div>
 
   <footer>
     Index généré automatiquement par GitHub Actions à chaque mise à jour du dépôt.
   </footer>
+  <div class="qr-overlay" id="qrOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="qr-box">
+      <h2 id="qrTitle"></h2>
+      <div class="qr-code" id="qrCode"></div>
+      <p class="qr-url" id="qrUrl"></p>
+      <div class="qr-actions">
+        <button type="button" id="qrCopy">📋 Copier le lien</button>
+        <button type="button" class="qr-close" id="qrClose">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/qrcode.js"></script>
+  <script>
+  (function () {
+    var overlay = document.getElementById("qrOverlay");
+    var box = overlay.querySelector(".qr-box");
+    var codeEl = document.getElementById("qrCode");
+    var titleEl = document.getElementById("qrTitle");
+    var urlEl = document.getElementById("qrUrl");
+    var copyBtn = document.getElementById("qrCopy");
+    var current = "";
+
+    function open(btn) {
+      current = new URL(btn.getAttribute("data-href"), location.href).href;
+      titleEl.textContent = btn.getAttribute("data-emoji") + " " + btn.getAttribute("data-title");
+      urlEl.textContent = decodeURI(current);
+      try {
+        var qr = qrcode(0, "M");
+        qr.addData(current);
+        qr.make();
+        codeEl.innerHTML = qr.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+      } catch (e) {
+        codeEl.textContent = "QR code indisponible";
+      }
+      copyBtn.textContent = "📋 Copier le lien";
+      overlay.hidden = false;
+      document.body.classList.add("qr-open");
+    }
+    function close() {
+      overlay.hidden = true;
+      document.body.classList.remove("qr-open");
+    }
+
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest(".qr-btn");
+      if (btn) { e.preventDefault(); open(btn); }
+    });
+    document.getElementById("qrClose").addEventListener("click", close);
+    overlay.addEventListener("click", function (e) { if (!box.contains(e.target)) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !overlay.hidden) close(); });
+
+    copyBtn.addEventListener("click", function () {
+      function ok() { copyBtn.textContent = "✅ Lien copié"; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(current).then(ok, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = current; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); ok(); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+    });
+  })();
+  </script>
 </body>
 </html>
